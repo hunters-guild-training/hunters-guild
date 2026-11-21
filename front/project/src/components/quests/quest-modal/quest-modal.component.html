@@ -1,0 +1,39 @@
+<div class="modal-overlay">
+    <div class="modal-content">
+        <button class="close-button" (click)="onClose()">✕</button>
+
+        <h2>Sélectionner une quête</h2>
+
+        <div class="quest-list">
+            @for (quest of availableQuests(); track quest.id) {
+                <div
+                        class="quest-item"
+                        [class.selected]="selectedQuestId === quest.id"
+                        (click)="selectQuest(quest.id!)">
+                    <h3 class="quest-title">{{ quest.title }}</h3>
+                    <p class="quest-description">{{ quest.description }}</p>
+                    <div class="quest-difficulty"></div>
+                    <div class="quest-footer">
+                        <div class="quest-reward">
+                            <img width="30" height="30" viewBox="0 0 24 24"
+                                 ngSrc="/assets/icons/danger-zone.svg" />
+                            {{ quest.dangerLevel }}
+                            <img width="30" height="30" viewBox="0 0 24 24" style="padding-left:5px"
+                                 ngSrc="/assets/icons/coins-line-svgrepo-com.svg" />
+                            <span>{{ quest.experienceReward }} pièces d'or</span>
+                        </div>
+                    </div>
+                </div>
+            }
+        </div>
+
+        <div class="modal-actions">
+            <button
+                    class="btn-assign"
+                    [disabled]="!selectedQuestId"
+                    (click)="onAssign()">
+                Assigner
+            </button>
+        </div>
+    </div>
+</div>

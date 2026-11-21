@@ -1,0 +1,165 @@
+<div class="page-content-frame">
+<div class="form-container">
+  <div class="form-header">
+    <h2 class="form-title">
+      {{ isEditMode() ? 'Modifier l\'Aventurier' : 'Recruter un Aventurier' }}
+    </h2>
+    <div class="return-frame">
+        <img src="assets/images/button_parchment_long.png" alt="Bannière de la Guilde" class="parchemin-image" style="width: 100%">
+        <button class="back-button" routerLink="/hunters">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <line x1="19" y1="12" x2="5" y2="12"></line>
+            <polyline points="12 19 5 12 12 5"></polyline>
+          </svg>
+          Retour
+        </button>
+    </div>
+  </div>
+
+  <form (ngSubmit)="onSubmit()" class="hunter-form">
+    <div class="form-section">
+      <h3 class="section-title">Informations Générales</h3>
+
+      <div class="form-group">
+        <label for="name">Nom</label>
+        <input
+          type="text"
+          id="name"
+          [(ngModel)]="hunter.name"
+          name="name"
+          placeholder="Nom de l'aventurier"
+          [disabled]="isLoading()"
+          required
+        />
+      </div>
+
+      <div class="form-row">
+        <div class="form-group">
+          <label for="class">Classe</label>
+          <select
+            id="class"
+            [(ngModel)]="hunter.hunterClass"
+            name="class"
+            [disabled]="isLoading()"
+            required
+          >
+            @for (hunterClass of hunterClasses; track hunterClass) {
+              <option [value]="hunterClass">{{ hunterClass }}</option>
+            }
+          </select>
+        </div>
+
+        <div class="form-group">
+          <label for="level">Niveau</label>
+          <input
+            type="number"
+            id="level"
+            [(ngModel)]="hunter.rank"
+            name="level"
+            min="1"
+            [disabled]="isLoading()"
+            required
+          />
+        </div>
+
+        <div class="form-group">
+          <label for="status">Statut</label>
+          <select
+            id="status"
+            [(ngModel)]="hunter.status"
+            name="status"
+            [disabled]="isLoading()"
+            required
+          >
+            @for (status of hunterStatuses; track status) {
+              <option [value]="status">{{ status }}</option>
+            }
+          </select>
+        </div>
+      </div>
+    </div>
+
+    <div class="form-section">
+      <h3 class="section-title">Statistiques</h3>
+
+      <div class="form-row">
+        <div class="form-group">
+          <label for="strength">Force</label>
+          <input
+            type="number"
+            id="strength"
+            [(ngModel)]="hunter.strength"
+            name="strength"
+            min="0"
+            [disabled]="isLoading()"
+          />
+        </div>
+
+        <div class="form-group">
+          <label for="mana">Mana</label>
+          <input
+            type="number"
+            id="mana"
+            [(ngModel)]="hunter.mana"
+            name="mana"
+            min="0"
+            [disabled]="isLoading()"
+          />
+        </div>
+
+<!--        <div class="form-group">-->
+<!--          <label for="agility">Agilité</label>-->
+<!--          <input-->
+<!--            type="number"-->
+<!--            id="agility"-->
+<!--            [(ngModel)]="hunter.stats.agility"-->
+<!--            name="agility"-->
+<!--            min="0"-->
+<!--            [disabled]="isLoading()"-->
+<!--          />-->
+<!--        </div>-->
+
+<!--        <div class="form-group">-->
+<!--          <label for="intelligence">Intelligence</label>-->
+<!--          <input-->
+<!--            type="number"-->
+<!--            id="intelligence"-->
+<!--            [(ngModel)]="hunter.stats.intelligence"-->
+<!--            name="intelligence"-->
+<!--            min="0"-->
+<!--            [disabled]="isLoading()"-->
+<!--          />-->
+<!--        </div>-->
+      </div>
+    </div>
+
+    @if (errorMessage()) {
+      <div class="error-message">
+        {{ errorMessage() }}
+      </div>
+    }
+
+    <div class="form-actions">
+      <button
+        type="button"
+        class="cancel-button"
+        routerLink="/hunters"
+        [disabled]="isLoading()"
+      >
+        Annuler
+      </button>
+      <button
+        type="submit"
+        class="submit-button"
+        [disabled]="isLoading()"
+      >
+        @if (isLoading()) {
+          <span>Enregistrement...</span>
+        } @else {
+          <span>{{ isEditMode() ? 'Mettre à jour' : 'Recruter' }}</span>
+        }
+      </button>
+    </div>
+  </form>
+</div>
+</div>

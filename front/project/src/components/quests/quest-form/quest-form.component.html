@@ -1,0 +1,135 @@
+<div class="page-content-frame">
+<div class="form-container">
+  <div class="form-header">
+    <h2 class="form-title">
+      {{ isEditMode() ? 'Modifier la quete' : 'Créer une Quete' }}
+    </h2>
+    <div class="return-frame">
+        <img src="assets/images/button_parchment_long.png" alt="Bannière de la Guilde" class="parchemin-image" style="width: 100%">
+        <button class="back-button" routerLink="/quests">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <line x1="19" y1="12" x2="5" y2="12"></line>
+            <polyline points="12 19 5 12 12 5"></polyline>
+          </svg>
+          Retour
+        </button>
+    </div>
+  </div>
+
+  <form (ngSubmit)="onSubmit()" class="hunter-form">
+    <div class="form-section">
+      <h3 class="section-title">Informations Générales</h3>
+
+      <div class="form-group">
+        <label for="name">Titre</label>
+        <input
+          type="text"
+          id="title"
+          [(ngModel)]="quest.title"
+          name="name"
+          placeholder="Titre de la quete"
+          [disabled]="isLoading()"
+          required
+        />
+      </div>
+
+    <div class="form-group">
+        <label for="description">Description</label>
+        <input
+            type=text
+            id="description"
+            [(ngModel)]="quest.description"
+            name="description"
+            placeholder="Description de la quete"
+            [disabled]="isLoading()"
+            required
+        />
+    </div>
+
+      <div class="form-row">
+        <div class="form-group">
+          <label for="class">Classe</label>
+          <select
+            id="class"
+            [(ngModel)]="quest.hunterType"
+            name="class"
+            [disabled]="isLoading()"
+            required
+          >
+            @for (hunterClass of hunterClasses; track hunterClass) {
+              <option [value]="hunterClass">{{ hunterClass }}</option>
+            }
+          </select>
+        </div>
+
+        <div class="form-group">
+          <label for="level">Niveau de danger</label>
+          <input
+            type="number"
+            id="level"
+            [(ngModel)]="quest.dangerLevel"
+            name="level"
+            min="1"
+            [disabled]="isLoading()"
+            required
+          />
+        </div>
+
+
+      <div class="form-group">
+        <label for="goldReward">Récompense</label>
+        <input
+          type="number"
+          id="goldReward"
+          [(ngModel)]="quest.goldReward"
+          name="goldReward"
+          min="0"
+          [disabled]="isLoading()"
+        />
+      </div>
+
+      <div class="form-group">
+        <label for="experienceReward">Xp</label>
+        <input
+          type="number"
+          id="experienceReward"
+          [(ngModel)]="quest.experienceReward"
+          name="experienceReward"
+          min="0"
+          [disabled]="isLoading()"
+        />
+      </div>
+
+      </div>
+    </div>
+
+    @if (errorMessage()) {
+      <div class="error-message">
+        {{ errorMessage() }}
+      </div>
+    }
+
+    <div class="form-actions">
+      <button
+        type="button"
+        class="cancel-button"
+        routerLink="/quests"
+        [disabled]="isLoading()"
+      >
+        Annuler
+      </button>
+      <button
+        type="submit"
+        class="submit-button"
+        [disabled]="isLoading()"
+      >
+        @if (isLoading()) {
+          <span>Enregistrement...</span>
+        } @else {
+          <span>{{ isEditMode() ? 'Mettre à jour' : 'Créer' }}</span>
+        }
+      </button>
+    </div>
+  </form>
+</div>
+</div>

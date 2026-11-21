@@ -1,0 +1,41 @@
+<div class="page-content-frame">
+    <div class="page-title-section">
+        <div class="add-frame">
+            <h2 >LISTE DES CHASSEURS</h2>
+            <img src="assets/images/button_parchment_long.png" alt="Bannière de la Guilde" class="parchemin-image">
+            <button routerLink="/hunters/create" class="create-hunter-button">
+                <img src="assets/images/hammer_icon.png" alt="Bannière de la Guilde" class="hammer-image">
+                <span class="button-text">Recruter un Aventurier</span>
+            </button>
+        </div>
+    </div>
+
+    <div class="hunters-grid">
+        @for (hunter of hunters(); track hunter.id) {
+        <div class="hunter-card" (click)="openDetail(hunter.id)">
+            <div class="hunter-info">
+                <h3 class="hunter-name">{{ hunter.name }}</h3>
+                <p class="hunter-class">
+                    <span class="class-icon" [ngClass]="'icon-' + hunter.hunterClass.toLowerCase()"></span>
+                    {{ hunter.hunterClass }}
+                </p>
+                <p class="hunter-level">Niveau: {{ hunter.rank }}</p>
+                <p class="hunter-status">
+                    Statut: <span class="status-text" [ngClass]="'status-' + hunter.status.toLowerCase()">{{ getStatusLabel(hunter.status) }}</span>
+                </p>
+            </div>
+            <button class="remove-hunter-button" (click)="deleteHunter(hunter.id)">
+                <span class="icon-close">X</span>
+            </button>
+        </div>
+        }
+
+        @if (selectedHunterId() !== null) {
+            <app-hunter-detail
+                    [id]="selectedHunterId()!"
+                    (hunterUpdated)="onHunterUpdated($event)"
+                    (closeDetail)="closeDetail()">
+            </app-hunter-detail>
+        }
+    </div>
+</div>

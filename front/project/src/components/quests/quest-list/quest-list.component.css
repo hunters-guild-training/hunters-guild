@@ -1,0 +1,182 @@
+.quests-container {
+  max-width: 1200px;
+  margin: 0 auto;
+}
+
+.quests-header {
+  margin-bottom: 2rem;
+  padding-bottom: 1rem;
+  border-bottom: 2px solid var(--gray);
+}
+
+.section-title {
+  font-family: 'Cinzel', serif;
+  font-size: 2rem;
+  color: var(--gold);
+  margin: 0;
+  text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.8);
+}
+
+.loading-state,
+.empty-state {
+  text-align: center;
+  padding: 4rem 2rem;
+  color: var(--gray-light);
+}
+
+.loading-spinner {
+  width: 50px;
+  height: 50px;
+  border: 3px solid var(--gray);
+  border-top-color: var(--gold);
+  border-radius: 50%;
+  animation: spin 1s linear infinite;
+  margin: 0 auto 1rem;
+}
+
+@keyframes spin {
+  to { transform: rotate(360deg); }
+}
+
+.empty-state svg {
+  stroke: var(--gray);
+  margin-bottom: 1rem;
+}
+
+.empty-state h3 {
+  color: var(--text-light);
+  margin-bottom: 0.5rem;
+}
+
+.quests-list {
+  display: grid;
+  gap: 1.5rem;
+}
+
+.quest-card {
+  background: var(--bg-darker);
+  border: 2px solid var(--gray);
+  border-radius: 4px;
+  padding: 1.5rem;
+  transition: all 0.3s ease;
+  position: relative;
+  overflow: hidden;
+}
+
+.quest-card::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 4px;
+  background: linear-gradient(90deg, var(--blood-red), var(--gold));
+  transform: scaleX(0);
+  transition: transform 0.3s ease;
+}
+
+.quest-card:hover {
+  border-color: var(--gold);
+  transform: translateY(-2px);
+  box-shadow: 0 8px 20px rgba(212, 175, 55, 0.2);
+}
+
+.quest-card:hover::before {
+  transform: scaleX(1);
+}
+
+.quest-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: start;
+  gap: 1rem;
+  margin-bottom: 1rem;
+}
+
+.quest-title {
+  font-family: 'Cinzel', serif;
+  font-size: 1.5rem;
+  color: var(--text-light);
+  margin: 0;
+  flex: 1;
+}
+
+.quest-difficulty {
+  padding: 0.4rem 1rem;
+  border-radius: 2px;
+  font-size: 0.8rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+  white-space: nowrap;
+}
+
+.difficulty-easy {
+  background: rgba(34, 139, 34, 0.2);
+  color: #4ade80;
+  border: 1px solid #4ade80;
+}
+
+.difficulty-medium {
+  background: rgba(255, 165, 0, 0.2);
+  color: #fbbf24;
+  border: 1px solid #fbbf24;
+}
+
+.difficulty-hard {
+  background: rgba(220, 38, 38, 0.2);
+  color: #ef4444;
+  border: 1px solid #ef4444;
+}
+
+.difficulty-legendary {
+  background: rgba(147, 51, 234, 0.2);
+  color: #a855f7;
+  border: 1px solid #a855f7;
+}
+
+.quest-description {
+  color: var(--gray-light);
+  line-height: 1.6;
+  margin-bottom: 1.5rem;
+}
+
+.quest-footer {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding-top: 1rem;
+  border-top: 1px solid var(--gray);
+}
+
+.quest-reward {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  color: var(--gold);
+  font-weight: 600;
+}
+
+.quest-status {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.4rem 1rem;
+  border-radius: 2px;
+  font-size: 0.85rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+}
+
+.quest-status.available {
+  background: rgba(34, 139, 34, 0.2);
+  color: #4ade80;
+  border: 1px solid #4ade80;
+}
+
+.quest-status.assigned {
+  background: rgba(255, 165, 0, 0.2);
+  color: #fbbf24;
+  border: 1px solid #fbbf24;
+}

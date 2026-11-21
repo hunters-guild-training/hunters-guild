@@ -1,0 +1,180 @@
+/*.layout {*/
+/*  display: flex;*/
+/*  min-height: 100vh;*/
+/*  background: var(--bg-dark);*/
+/*}*/
+
+/*.sidebar {*/
+/*  width: 280px;*/
+/*  background: var(--bg-darker);*/
+/*  border-right: 2px solid var(--gray);*/
+/*  display: flex;*/
+/*  flex-direction: column;*/
+/*  position: fixed;*/
+/*  height: 100vh;*/
+/*  left: 0;*/
+/*  top: 0;*/
+/*  box-shadow: 4px 0 20px rgba(0, 0, 0, 0.5);*/
+/*}*/
+
+/*.sidebar-header {*/
+/*  padding: 2rem 1.5rem;*/
+/*  border-bottom: 1px solid var(--gray);*/
+/*  text-align: center;*/
+/*}*/
+
+/*.guild-emblem-small {*/
+/*  margin-bottom: 1rem;*/
+/*  animation: glow 3s ease-in-out infinite;*/
+/*}*/
+
+/*.guild-name {*/
+/*  font-family: 'Cinzel', serif;*/
+/*  font-size: 1.2rem;*/
+/*  color: var(--gold);*/
+/*  margin: 0;*/
+/*  text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.8);*/
+/*}*/
+
+/*.sidebar-nav {*/
+/*  flex: 1;*/
+/*  padding: 2rem 0;*/
+/*  overflow-y: auto;*/
+/*}*/
+
+/*.nav-item {*/
+/*  display: flex;*/
+/*  align-items: center;*/
+/*  gap: 1rem;*/
+/*  padding: 1rem 1.5rem;*/
+/*  color: var(--gray-light);*/
+/*  text-decoration: none;*/
+/*  transition: all 0.3s ease;*/
+/*  border-left: 3px solid transparent;*/
+/*  font-weight: 500;*/
+/*}*/
+
+/*.nav-item:hover {*/
+/*  background: rgba(139, 0, 0, 0.1);*/
+/*  color: var(--text-light);*/
+/*  border-left-color: var(--blood-red);*/
+/*}*/
+
+/*.nav-item.active {*/
+/*  background: rgba(139, 0, 0, 0.2);*/
+/*  color: var(--gold);*/
+/*  border-left-color: var(--gold);*/
+/*}*/
+
+/*.nav-item svg {*/
+/*  flex-shrink: 0;*/
+/*}*/
+
+/*.admin-item {*/
+/*  margin-top: 1rem;*/
+/*  border-top: 1px solid var(--gray);*/
+/*  padding-top: 2rem;*/
+/*}*/
+
+/*.sidebar-footer {*/
+/*  padding: 1.5rem;*/
+/*  border-top: 1px solid var(--gray);*/
+/*}*/
+
+/*.user-info {*/
+/*  display: flex;*/
+/*  align-items: center;*/
+/*  gap: 1rem;*/
+/*}*/
+
+/*.user-avatar {*/
+/*  width: 40px;*/
+/*  height: 40px;*/
+/*  border-radius: 50%;*/
+/*  background: linear-gradient(135deg, var(--blood-red), #6b0000);*/
+/*  border: 2px solid var(--gold);*/
+/*  display: flex;*/
+/*  align-items: center;*/
+/*  justify-content: center;*/
+/*  color: var(--text-light);*/
+/*  font-weight: bold;*/
+/*  font-size: 1.2rem;*/
+/*}*/
+
+/*.user-details {*/
+/*  flex: 1;*/
+/*}*/
+
+/*.user-name {*/
+/*  color: var(--text-light);*/
+/*  font-weight: 600;*/
+/*  margin-bottom: 0.25rem;*/
+/*}*/
+
+/*.user-role {*/
+/*  color: var(--gray-light);*/
+/*  font-size: 0.8rem;*/
+/*  text-transform: uppercase;*/
+/*  letter-spacing: 1px;*/
+/*}*/
+
+/*.user-role.admin-role {*/
+/*  color: var(--gold);*/
+/*}*/
+
+/*.main-content {*/
+/*  flex: 1;*/
+/*  margin-left: 280px;*/
+/*  display: flex;*/
+/*  flex-direction: column;*/
+/*}*/
+
+/*.header {*/
+/*  background: var(--bg-darker);*/
+/*  border-bottom: 2px solid var(--gray);*/
+/*  padding: 1.5rem 2rem;*/
+/*  display: flex;*/
+/*  justify-content: space-between;*/
+/*  align-items: center;*/
+/*  box-shadow: 0 4px 10px rgba(0, 0, 0, 0.3);*/
+/*}*/
+
+/*.page-title {*/
+/*  font-family: 'Cinzel', serif;*/
+/*  font-size: 1.8rem;*/
+/*  color: var(--gold);*/
+/*  margin: 0;*/
+/*  text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.8);*/
+/*}*/
+
+/*.logout-button {*/
+/*  display: flex;*/
+/*  align-items: center;*/
+/*  gap: 0.5rem;*/
+/*  background: rgba(139, 0, 0, 0.2);*/
+/*  border: 1px solid var(--blood-red);*/
+/*  color: var(--text-light);*/
+/*  padding: 0.75rem 1.5rem;*/
+/*  border-radius: 2px;*/
+/*  cursor: pointer;*/
+/*  transition: all 0.3s ease;*/
+/*  font-weight: 500;*/
+/*}*/
+
+/*.logout-button:hover {*/
+/*  background: rgba(139, 0, 0, 0.4);*/
+/*  border-color: var(--gold);*/
+/*  transform: translateY(-2px);*/
+/*  box-shadow: 0 4px 10px rgba(139, 0, 0, 0.3);*/
+/*}*/
+
+/*.content {*/
+/*  flex: 1;*/
+/*  padding: 2rem;*/
+/*  overflow-y: auto;*/
+/*}*/
+
+/*@keyframes glow {*/
+/*  0%, 100% { filter: drop-shadow(0 0 5px var(--gold)); }*/
+/*  50% { filter: drop-shadow(0 0 15px var(--gold)); }*/
+/*}*/

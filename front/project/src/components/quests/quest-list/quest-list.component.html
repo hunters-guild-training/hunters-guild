@@ -1,0 +1,81 @@
+<div class="page-content-frame">
+
+  <div class="quests-header">
+      <div class="add-frame">
+          <h2 >Tableau des Contrats</h2>
+          <img src="assets/images/button_parchment_long.png" alt="Bannière de la Guilde" class="parchemin-image">
+          <button routerLink="/quests/create" class="create-hunter-button">
+              <img src="assets/images/hammer_icon.png" alt="Bannière de la Guilde" class="hammer-image">
+              <span class="button-text">Ajouter une quete</span>
+          </button>
+      </div>
+  </div>
+
+  @if (isLoading()) {
+    <div class="loading-state">
+      <div class="loading-spinner"></div>
+      <p>Chargement des contrats...</p>
+    </div>
+  } @else if (quests().length === 0) {
+    <div class="empty-state">
+      <svg width="80" height="80" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1">
+        <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path>
+        <polyline points="14 2 14 8 20 8"></polyline>
+      </svg>
+      <h3>Aucun contrat disponible</h3>
+      <p>Les quêtes apparaîtront ici</p>
+    </div>
+  } @else {
+    <div class="quests-list">
+      @for (quest of quests(); track quest.id) {
+        <div class="quest-card">
+          <div class="quest-header">
+            <h3 class="quest-title">{{ quest.title }}</h3>
+              <div class="quest-description">{{ quest.hunterType }}</div>
+              <div class="quest-difficulty" [ngClass]="getDifficultyClass(quest.dangerLevel)">
+              {{ quest.dangerLevel }}
+            </div>
+          </div>
+
+          <p class="quest-description">{{ quest.description }}</p>
+
+
+          <div class="quest-footer">
+            <div class="quest-reward">
+                <img width="30" height="30" viewBox="0 0 24 24"
+                     ngSrc="/assets/icons/coins-line-svgrepo-com.svg" />
+              <span>{{ quest.experienceReward }} pièces d'or</span>
+            </div>
+
+            @if (quest.status === "PENDING") {
+              <div class="quest-status assigned">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                  <polyline points="20 6 9 17 4 12"></polyline>
+                </svg>
+                Assignée à {{ getHunterName(quest.hunterId!) }}
+              </div>
+            } @else if (quest.status === "TODO") {
+              <div class="quest-status available">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                  <circle cx="12" cy="12" r="10"></circle>
+                  <line x1="12" y1="8" x2="12" y2="12"></line>
+                  <line x1="12" y1="16" x2="12.01" y2="16"></line>
+                </svg>
+                Disponible
+              </div>
+            } @else {
+                <div class="quest-status done">
+                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <circle cx="12" cy="12" r="10"></circle>
+                        <line x1="12" y1="8" x2="12" y2="12"></line>
+                        <line x1="12" y1="16" x2="12.01" y2="16"></line>
+                    </svg>
+                    Terminé par {{ getHunterName(quest.hunterId!) }}
+                </div>
+            }
+          </div>
+        </div>
+      }
+    </div>
+  }
+</div>

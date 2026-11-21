@@ -1,0 +1,25 @@
+<div class="layout">
+
+    <header>
+        <div class="guild-header">
+            <div class="guild-title-frame">
+                <img src="assets/images/ornamental_banner_top.png" alt="Bannière de la Guilde" class="banner-image">
+                <h1 class="banner-text">LA GUILDE DU DRAGON NOIR</h1>
+            </div>
+        </div>
+    </header>
+
+    <main>
+      <router-outlet></router-outlet>
+    </main>
+
+    <footer>
+        <div class="guild-footer-nav">
+            <a routerLink="/quests" class="nav-item">QUÊTES</a>
+            <a routerLink="/membres" class="nav-item">MEMBRES</a>
+            <a routerLink="/login" class="nav-item">LOGIN</a>
+<!--            <a routerLink="/rapports" class="nav-item">RAPPORTS</a>-->
+        </div>
+    </footer>
+
+</div>

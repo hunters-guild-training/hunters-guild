@@ -1,0 +1,483 @@
+@import url('https://fonts.googleapis.com/css2?family=MedievalSharp&display=swap');
+
+header, main, footer {
+  width: 100%; // Prend toute la largeur disponible du parent (.layout)
+  flex-shrink: 0; // Empêche ces sections de rétrécir
+  padding: 20px 0; // Ajouter un padding vertical pour un espace uniforme
+  box-sizing: border-box; // Inclut le padding dans la taille de l'élément
+}
+
+main {
+  flex-grow: 1; // Permet à main de prendre TOUT l'espace vertical restant
+  display: flex; // main devient un conteneur flex pour son contenu
+  justify-content: center; // Centre le contenu du main (router-outlet) horizontalement
+  align-items: flex-start; // Aligne le contenu du main en haut
+  // Pas besoin de padding ici, il est sur la balise `main` ci-dessus
+}
+
+.solo-frame{
+  padding-left: 10%;
+  display: flex;
+  align-items: center; // Centre verticalement
+
+  width: 100%;
+
+  h2{
+    margin-right: 60%;
+  }
+}
+
+.add-frame{
+  position: relative;
+  display: flex;
+  align-items: center; // Centre verticalement
+  justify-content: right;
+  width: 100%;
+
+  h2{
+    margin-right: 60%;
+  }
+
+  .parchemin-image{
+    width: 20%;
+    height: 10%;
+  }
+
+  .create-hunter-button{
+    position: absolute;
+    cursor: pointer;
+    //top: 30%;
+    font-size: 1em;
+    background: unset;
+    border: none;
+    width: 20%;
+    height: 100%;
+  }
+
+  .hammer-image{
+    position: absolute;
+    transform: translate(-130%, -55%); // Centre le texte précisément
+    width: 30%;
+  }
+
+  .button-text {
+    text-decoration: none;
+    position: absolute; // Positionne le texte par-dessus l'image
+    //top: 45%; // Déplace le haut du texte à 50% du parent
+    //left: 60%; // Déplace la gauche du texte à 50% du parent
+    transform: translate(-30%, -50%); // Centre le texte précisément
+    //font-size: 2em; // Ajustez la taille selon vos besoins
+    text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.7);
+    color: #3a3514; // Or
+  }
+}
+
+.page-content-frame {
+  // Simulez le cadre principal avec un fond semi-transparent et une bordure stylisée
+  background-color: rgba(0, 0, 0, 0.7);
+  border: 10px solid transparent; // Nécessaire pour border-image
+  border-image: url('./assets/images/ornamental_frame_border.png') 30 stretch; // Image pour la bordure, valeur 30 pour le découpage
+  padding: 30px;
+  margin: 10px auto;
+  width: 90%;
+  max-width: 80%; // <--- Définissez une max-width ici
+  box-shadow: 0 0 20px rgba(0, 0, 0, 0.8);
+  flex-shrink: 0; // Pour éviter qu'il ne se contracte trop
+}
+
+.hunters-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(350px, 450px)); // Cartes adaptatives
+  gap: 20px;
+  margin-top: 30px;
+  justify-content: center;
+}
+
+
+.hunter-card {
+  background-image: url('./assets/images/card_wood_texture.png'); // Fond de carte en bois
+  background-size: cover;
+  border: 5px solid transparent;
+  border-image: url('./assets/images/card_ornamental_border.png') 10 round; // Bordure spécifique aux cartes
+  padding: 15px;
+  text-align: center;
+  box-shadow: 0 4px 8px rgba(0, 0, 0, 0.6);
+  position: relative; // Pour positionner l'icône de suppression
+  color: #e0d8c0; // Texte clair sur fond sombre
+  transition: transform 0.2s ease-in-out, box-shadow 0.2s ease-in-out;
+
+  &:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 8px 16px rgba(0, 0, 0, 0.8);
+  }
+
+  .hunter-image-frame {
+    width: 120px;
+    height: 120px;
+    border-radius: 50%;
+    overflow: hidden;
+    margin: 0 auto 15px auto;
+    border: 3px solid #b8860b; // Bordure dorée autour de l'image
+    box-shadow: inset 0 0 5px rgba(0, 0, 0, 0.5);
+
+    img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+  }
+
+  .hunter-name {
+    font-size: 1.6em;
+    color: #ffd700; // Or pour le nom
+    margin-bottom: 5px;
+    text-shadow: 1px 1px 2px rgba(0, 0, 0, 0.7);
+  }
+
+  .hunter-class, .hunter-level, .hunter-status {
+    font-size: 1.2em;
+    margin-bottom: 3px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 5px;
+  }
+
+  .class-icon {
+    display: inline-block;
+    width: 40px;
+    height: 40px;
+    background-size: contain;
+    background-repeat: no-repeat;
+    &.icon-warrior { background-image: url('./assets/icons/sword_icon.png'); }
+    &.icon-mage { background-image: url('./assets/icons/magic_orb_icon.png'); }
+  }
+
+  // Couleurs des statuts
+  .status-text {
+    font-weight: bold;
+    &.status-available { color: #5cb85c; } // Vert
+    &.status-busy { color: #e36c0b; } // Orange
+    &.status-injured { color: #d9534f; } // Rouge
+  }
+
+  .remove-hunter-button {
+    position: absolute;
+    top: 5px;
+    right: 5px;
+    background-color: rgba(0, 0, 0, 0.6);
+    border: 1px solid #d9534f;
+    border-radius: 50%;
+    width: 25px;
+    height: 25px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    transition: background-color 0.2s;
+
+    &:hover {
+      background-color: rgba(217, 83, 79, 0.8);
+    }
+
+    .icon-close {
+      // Utilisez une icône "X" simple via font-awesome ou une SVG
+      color: #fff;
+      font-size: 1.2em;
+    }
+  }
+}
+
+.quests-container {
+  max-width: 1200px;
+  margin: 0 auto;
+}
+
+.quests-header {
+  margin-bottom: 2rem;
+  padding-bottom: 1rem;
+  border-bottom: 2px solid var(--gray);
+}
+
+.section-title {
+  font-family: 'Cinzel', serif;
+  font-size: 2rem;
+  color: var(--gold);
+  margin: 0;
+  text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.8);
+}
+
+.loading-state,
+.empty-state {
+  text-align: center;
+  padding: 4rem 2rem;
+  color: var(--gray-light);
+}
+
+.loading-spinner {
+  width: 50px;
+  height: 50px;
+  border: 3px solid var(--gray);
+  border-top-color: var(--gold);
+  border-radius: 50%;
+  animation: spin 1s linear infinite;
+  margin: 0 auto 1rem;
+}
+
+@keyframes spin {
+  to { transform: rotate(360deg); }
+}
+
+.empty-state svg {
+  stroke: var(--gray);
+  margin-bottom: 1rem;
+}
+
+.empty-state h3 {
+  color: var(--text-light);
+  margin-bottom: 0.5rem;
+}
+
+.quests-list {
+  display: grid;
+  gap: 1.5rem;
+}
+
+.quest-card {
+  background: var(--bg-darker);
+  border: 2px solid var(--gray);
+  border-radius: 4px;
+  padding: 1.5rem;
+  transition: all 0.3s ease;
+  position: relative;
+  overflow: hidden;
+  border-color: var(--gold);
+  box-shadow: 0 8px 20px rgba(212, 175, 55, 0.2);
+}
+
+.quest-card::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 4px;
+  background: linear-gradient(90deg, #8b0000, #d4af37);
+  transform: scaleX(0);
+  transition: transform 0.3s ease;
+}
+
+.quest-card:hover {
+  border-color: var(--gold);
+  transform: translateY(-2px);
+  box-shadow: 0 8px 20px rgba(212, 175, 55, 0.2);
+}
+
+.quest-card:hover::before {
+  transform: scaleX(1);
+}
+
+.quest-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: start;
+  gap: 1rem;
+  margin-bottom: 1rem;
+}
+
+.quest-title {
+  font-family: 'Cinzel', serif;
+  font-size: 1.5rem;
+  color: #ffd700;
+  margin: 0;
+  flex: 1;
+}
+
+.quest-difficulty {
+  padding: 0.4rem 1rem;
+  border-radius: 2px;
+  font-size: 0.8rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+  white-space: nowrap;
+}
+
+.difficulty-easy {
+  background: rgba(34, 139, 34, 0.2);
+  color: #4ade80;
+  border: 1px solid #4ade80;
+}
+
+.difficulty-medium {
+  background: rgba(255, 165, 0, 0.2);
+  color: #fbbf24;
+  border: 1px solid #fbbf24;
+}
+
+.difficulty-hard {
+  background: rgba(220, 38, 38, 0.2);
+  color: #ef4444;
+  border: 1px solid #ef4444;
+}
+
+.difficulty-legendary {
+  background: rgba(147, 51, 234, 0.2);
+  color: #a855f7;
+  border: 1px solid #a855f7;
+}
+
+.quest-description {
+  color: var(--gray-light);
+  line-height: 1.6;
+  margin-bottom: 1.5rem;
+}
+
+.quest-footer {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding-top: 1rem;
+  border-top: 1px solid var(--gray);
+}
+
+.quest-reward {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  color: var(--gold);
+  font-weight: 600;
+}
+
+.quest-status {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.4rem 1rem;
+  border-radius: 2px;
+  font-size: 0.85rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+}
+
+.quest-status.available {
+  background: rgba(34, 139, 34, 0.2);
+  color: #4ade80;
+  border: 1px solid #4ade80;
+}
+
+.quest-status.assigned {
+  background: rgba(255, 165, 0, 0.2);
+  color: #fbbf24;
+  border: 1px solid #fbbf24;
+}
+
+.quest-status.done {
+  background: rgba(34, 71, 139, 0.2);
+  color: #4a6dde;
+  border: 1px solid #4a6dde;
+}
+
+
+
+.hunter-form {
+  background: var(--bg-darker);
+  border: 2px solid var(--gray);
+  border-radius: 4px;
+  padding: 2rem;
+}
+
+.form-section {
+  margin-bottom: 2.5rem;
+}
+
+.form-section:last-of-type {
+  margin-bottom: 1.5rem;
+}
+
+.section-title {
+  font-size: 1.6rem;
+  color: var(--gold);
+  margin: 0 0 1.5rem 0;
+  padding-bottom: 0.75rem;
+  border-bottom: 1px solid var(--gray);
+}
+
+.form-group {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+  margin-bottom: 1.5rem;
+}
+
+.form-group label {
+  color: var(--gold);
+  font-size: 1.2rem;
+  font-weight: 600;
+  letter-spacing: 1px;
+  text-transform: uppercase;
+}
+
+.form-group input,
+.form-group select {
+  background: rgba(0, 0, 0, 0.5);
+  border: 1px solid var(--gray);
+  color: var(--text-light);
+  padding: 0.75rem 1rem;
+  border-radius: 2px;
+  font-size: 1.2rem;
+  transition: all 0.3s ease;
+}
+
+.form-group input:focus,
+.form-group select:focus {
+  outline: none;
+  border-color: var(--gold);
+  box-shadow: 0 0 10px rgba(212, 175, 55, 0.3);
+}
+
+.form-group input:disabled,
+.form-group select:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+.form-group select {
+  cursor: pointer;
+}
+
+.form-row {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+  gap: 1.5rem;
+}
+
+
+.submit-button {
+  padding: 1rem 2rem;
+  border-radius: 2px;
+  font-size: 1rem;
+  font-weight: 600;
+  letter-spacing: 1px;
+  text-transform: uppercase;
+  cursor: pointer;
+  transition: all 0.3s ease;
+}
+
+.submit-button {
+  background: linear-gradient(135deg, var(--blood-red) 0%, #6b0000 100%);
+  border: 1px solid var(--gold);
+  color: var(--text-light);
+}
+
+.submit-button:hover:not(:disabled) {
+  background: linear-gradient(135deg, #a00000 0%, var(--blood-red) 100%);
+  box-shadow: 0 0 20px rgba(212, 175, 55, 0.4);
+  transform: translateY(-2px);
+}
+
+.submit-button:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}

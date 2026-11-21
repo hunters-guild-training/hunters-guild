@@ -1,0 +1,144 @@
+/*.admin-container {*/
+/*  max-width: 1200px;*/
+/*  margin: 0 auto;*/
+/*}*/
+
+/*.admin-header {*/
+/*  margin-bottom: 2rem;*/
+/*  padding-bottom: 1rem;*/
+/*  border-bottom: 2px solid var(--gray);*/
+/*}*/
+
+/*.section-title {*/
+/*  font-family: 'Cinzel', serif;*/
+/*  font-size: 2rem;*/
+/*  color: var(--gold);*/
+/*  margin: 0;*/
+/*  text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.8);*/
+/*}*/
+
+/*.admin-content {*/
+/*  display: flex;*/
+/*  flex-direction: column;*/
+/*  gap: 2rem;*/
+/*}*/
+
+/*.admin-card {*/
+/*  background: var(--bg-darker);*/
+/*  border: 2px solid var(--gold);*/
+/*  border-radius: 4px;*/
+/*  padding: 2rem;*/
+/*  text-align: center;*/
+/*}*/
+
+/*.card-icon {*/
+/*  width: 100px;*/
+/*  height: 100px;*/
+/*  margin: 0 auto 1.5rem;*/
+/*  border-radius: 50%;*/
+/*  background: rgba(212, 175, 55, 0.1);*/
+/*  border: 3px solid var(--gold);*/
+/*  display: flex;*/
+/*  align-items: center;*/
+/*  justify-content: center;*/
+/*  color: var(--gold);*/
+/*}*/
+
+/*.admin-card h3 {*/
+/*  font-family: 'Cinzel', serif;*/
+/*  font-size: 1.8rem;*/
+/*  color: var(--gold);*/
+/*  margin: 0 0 1rem 0;*/
+/*}*/
+
+/*.admin-card p {*/
+/*  color: var(--gray-light);*/
+/*  margin-bottom: 2rem;*/
+/*  font-size: 1.1rem;*/
+/*}*/
+
+/*.admin-info {*/
+/*  display: flex;*/
+/*  justify-content: center;*/
+/*  gap: 3rem;*/
+/*  padding-top: 1.5rem;*/
+/*  border-top: 1px solid var(--gray);*/
+/*}*/
+
+/*.info-item {*/
+/*  display: flex;*/
+/*  flex-direction: column;*/
+/*  gap: 0.5rem;*/
+/*}*/
+
+/*.info-label {*/
+/*  color: var(--gray-light);*/
+/*  font-size: 0.9rem;*/
+/*  text-transform: uppercase;*/
+/*  letter-spacing: 1px;*/
+/*}*/
+
+/*.info-value {*/
+/*  color: var(--text-light);*/
+/*  font-size: 1.2rem;*/
+/*  font-weight: 600;*/
+/*}*/
+
+/*.info-value.admin-role {*/
+/*  color: var(--gold);*/
+/*}*/
+
+/*.admin-sections {*/
+/*  display: grid;*/
+/*  grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));*/
+/*  gap: 1.5rem;*/
+/*}*/
+
+/*.admin-section {*/
+/*  background: var(--bg-darker);*/
+/*  border: 2px solid var(--gray);*/
+/*  border-radius: 4px;*/
+/*  padding: 1.5rem;*/
+/*  transition: all 0.3s ease;*/
+/*}*/
+
+/*.admin-section:hover {*/
+/*  border-color: var(--gold);*/
+/*  transform: translateY(-2px);*/
+/*  box-shadow: 0 8px 20px rgba(212, 175, 55, 0.2);*/
+/*}*/
+
+/*.admin-section h4 {*/
+/*  font-family: 'Cinzel', serif;*/
+/*  color: var(--gold);*/
+/*  margin: 0 0 1rem 0;*/
+/*  font-size: 1.2rem;*/
+/*}*/
+
+/*.admin-section p {*/
+/*  color: var(--gray-light);*/
+/*  margin-bottom: 1rem;*/
+/*  font-size: 0.95rem;*/
+/*}*/
+
+/*.admin-section ul {*/
+/*  list-style: none;*/
+/*  padding: 0;*/
+/*  margin: 0;*/
+/*}*/
+
+/*.admin-section li {*/
+/*  color: var(--text-light);*/
+/*  padding: 0.5rem 0;*/
+/*  padding-left: 1.5rem;*/
+/*  position: relative;*/
+/*  font-size: 0.9rem;*/
+/*}*/
+
+/*.admin-section li::before {*/
+/*  content: '▸';*/
+/*  position: absolute;*/
+/*  left: 0;*/
+/*  color: var(--blood-red);*/
+/*  font-weight: bold;*/
+/*}*/

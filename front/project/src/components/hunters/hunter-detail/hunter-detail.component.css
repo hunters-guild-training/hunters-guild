@@ -1,0 +1,145 @@
+.modal-overlay {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(0, 0, 0, 0.8);
+    display: flex;
+    align-items: center;
+    z-index: 1000;
+    padding: 2rem 2rem 2rem 10%;
+}
+
+
+.modal-content {
+    background-image: url('/assets/images/card_wood_texture.png');
+    background-size: cover;
+    border: 5px solid transparent;
+    border-image: url('/assets/images/card_ornamental_border.png') 10 round;
+    padding: 15 px;
+    text-align: center;
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.6);
+    position: relative;
+    color: #e0d8c0;
+    transition: transform 0.2s ease-in-out, box-shadow 0.2s ease-in-out;
+    max-width: 900px;
+    width: 100%;
+    max-height: 90vh;
+    overflow-y: auto;
+    /*box-shadow: 0 20px 60px rgba(124, 58, 237, 0.3);*/
+}
+
+.edit-button {
+    position: absolute;
+    top: 2rem;
+    right: 5rem;
+    border: none;
+    color: #ffd700;
+    cursor: pointer;
+    font-size: 1.2rem;
+    transition: all 0.3s ease;
+    z-index: 10;
+}
+
+.close-button {
+    position: absolute;
+    top: 1rem;
+    right: 1rem;
+    background: rgba(239, 68, 68, 0.2);
+    border: none;
+    color: #ef4444;
+    width: 40px;
+    height: 40px;
+    border-radius: 50%;
+    cursor: pointer;
+    font-size: 1.2rem;
+    transition: all 0.3s ease;
+    z-index: 10;
+}
+
+.close-button:hover {
+    background: #ef4444;
+    color: white;
+}
+
+.hunter-details h2 {
+    font-size: 2rem;
+    margin: 0 0 1rem 0;
+    font-weight: 700;
+}
+
+.class-icon {
+    display: inline-block;
+    width: 40px;
+    height: 40px;
+    background-size: contain;
+    background-repeat: no-repeat;
+    &.icon-warrior { background-image: url('/assets/icons/sword_icon.png'); }
+    &.icon-mage { background-image: url('/assets/icons/magic_orb_icon.png'); }
+}
+
+.hunter-details, .hunter-level, .hunter-status {
+    font-size: 1.5em;
+    margin-bottom: 3px;
+    /*display: flex;*/
+    /*align-items: center;*/
+    gap: 5px;
+}
+
+/* OK */
+
+
+.modal-body {
+    display: grid;
+    grid-template-columns: 400px 1fr;
+    gap: 2rem;
+    padding: 2rem;
+}
+
+.status-badge {
+    position: absolute;
+    top: 15px;
+    left: 15px;
+    background: #10b981;
+    color: white;
+    padding: 0.5rem 1rem;
+    border-radius: 25px;
+    font-weight: 600;
+}
+
+
+.basic-info {
+    padding: 1rem;
+    border-radius: 12px;
+    margin-bottom: 1.5rem;
+}
+
+.basic-info p {
+    margin: 0.5rem 0;
+    color: #e2e8f0;
+}
+
+.basic-info strong {
+    color: #dec110;
+}
+
+.quest-card {
+    background: var(--bg-darker);
+    border: 2px solid var(--gray);
+    border-radius: 4px;
+    padding: 1.5rem;
+    transition: all 0.3s ease;
+    position: relative;
+    max-height: 30vh;
+    overflow-y: auto;
+}
+
+.current-quest {
+    padding-bottom: 2rem;
+}
+
+.quest-header-detail {
+    color: #dec110;
+}
+

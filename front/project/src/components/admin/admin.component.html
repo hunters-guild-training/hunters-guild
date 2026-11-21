@@ -1,0 +1,62 @@
+<div class="admin-container">
+  <div class="admin-header">
+    <h2 class="section-title">Administration</h2>
+  </div>
+
+  <div class="admin-content">
+    <div class="admin-card">
+      <div class="card-icon">
+        <svg width="60" height="60" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+          <circle cx="12" cy="12" r="3"></circle>
+          <path d="M12 1v6m0 6v6m-9-9h6m6 0h6m-2.1-6.4 4.2 4.2m-12.4 0L2.1 5.6m16.8 12.8-4.2-4.2m-12.4 0 4.2 4.2"></path>
+        </svg>
+      </div>
+      <h3>Panneau d'Administration</h3>
+      <p>Bienvenue dans l'espace réservé aux administrateurs de la guilde.</p>
+      <div class="admin-info">
+        <div class="info-item">
+          <span class="info-label">Connecté en tant que:</span>
+          <span class="info-value">{{ user()?.username }}</span>
+        </div>
+        <div class="info-item">
+          <span class="info-label">Rôle:</span>
+          <span class="info-value admin-role">{{ user()?.role }}</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="admin-sections">
+      <div class="admin-section">
+        <h4>Gestion des Aventuriers</h4>
+        <p>En tant qu'administrateur, vous pouvez:</p>
+        <ul>
+          <li>Voir tous les aventuriers de la guilde</li>
+          <li>Créer et modifier les profils</li>
+          <li>Supprimer des aventuriers</li>
+          <li>Assigner et retirer des quêtes</li>
+        </ul>
+      </div>
+
+      <div class="admin-section">
+        <h4>Gestion des Contrats</h4>
+        <p>Vous avez accès à:</p>
+        <ul>
+          <li>Consultation de tous les contrats</li>
+          <li>Suivi des missions en cours</li>
+          <li>Gestion des récompenses</li>
+        </ul>
+      </div>
+
+      <div class="admin-section">
+        <h4>Permissions Spéciales</h4>
+        <p>Privilèges administrateur:</p>
+        <ul>
+          <li>Accès complet au registre de la guilde</li>
+          <li>Suppression d'éléments</li>
+          <li>Modification de tous les paramètres</li>
+          <li>Gestion des membres</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</div>
