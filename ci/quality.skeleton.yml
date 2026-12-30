@@ -63,3 +63,64 @@ jobs:
       - name: Afficher les mesures
         if: always()
         run: curl -s -u "${{ steps.sonar.outputs.token }}:" "http://localhost:9000/api/measures/component?component=guild-ci&metricKeys=violations,coverage,duplicated_lines_density"
+
+      # --- Étapes du formateur : conserver le résultat avant que le runner disparaisse ---
+      - name: Résumé du run et rapports Sonar
+        if: always()
+        env:
+          SONAR_TOKEN: ${{ steps.sonar.outputs.token }}
+        run: |
+          API="http://localhost:9000/api"
+          mkdir -p sonar-report
+          curl -s -u "$SONAR_TOKEN:" "$API/measures/component?component=guild-ci&metricKeys=violations,coverage,duplicated_lines_density" -o sonar-report/measures.json
+          curl -s -u "$SONAR_TOKEN:" "$API/qualitygates/project_status?projectKey=guild-ci" -o sonar-report/gate.json
+          curl -s -u "$SONAR_TOKEN:" "$API/issues/search?componentKeys=guild-ci&resolved=false&ps=500" -o sonar-report/issues.json
+          python3 - <<'PY' | tee -a "$GITHUB_STEP_SUMMARY"
+          import json, collections
+          def load(p):
+              try:
+                  return json.load(open(p))
+              except Exception:
+                  return None
+          g = load("sonar-report/gate.json")
+          m = load("sonar-report/measures.json")
+          i = load("sonar-report/issues.json")
+          print("## Analyse SonarQube (projet guild-ci)\n")
+          if not g or "projectStatus" not in g:
+              print("Aucun résultat : SonarQube n'a pas répondu ou l'analyse n'a pas eu lieu. Voir les étapes précédentes.")
+              raise SystemExit
+          ps = g["projectStatus"]
+          print("**Quality gate : " + ps["status"] + "**\n")
+          conds = ps.get("conditions", [])
+          if conds:
+              print("| Condition | Résultat | Valeur | Seuil |\n|---|---|---|---|")
+              for c in conds:
+                  print("| %s | %s | %s | %s %s |" % (c["metricKey"], c["status"], c.get("actualValue", "-"), c.get("comparator", ""), c.get("errorThreshold", "-")))
+              print()
+          if ps.get("ignoredConditions"):
+              print("_Certaines conditions ont été ignorées (trop peu de lignes à couvrir)._\n")
+          if m:
+              print("| Mesure | Valeur |\n|---|---|")
+              for x in m["component"]["measures"]:
+                  print("| %s | %s |" % (x["metric"], x["value"]))
+              print()
+          if i:
+              sev = collections.Counter(x["severity"] for x in i["issues"])
+              print("**%d problèmes ouverts** : %s\n" % (i["total"], ", ".join("%s %d" % kv for kv in sev.most_common())))
+              print("| Règle | Occurrences | Exemple |\n|---|---|---|")
+              for rule, n in collections.Counter(x["rule"] for x in i["issues"]).most_common(5):
+                  ex = next(x for x in i["issues"] if x["rule"] == rule)
+                  loc = ex["component"].split(":", 1)[-1] if ":" in ex["component"] else "(projet)"
+                  print("| %s | %d | %s : %s |" % (rule, n, loc.split("/")[-1], ex["message"][:70].replace("|", "/")))
+              print("\nLa liste complète (fichier, ligne, règle) est dans l'artefact « sonar-rapports ».")
+          PY
+
+      - name: Conserver les rapports Sonar (14 jours)
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: sonar-rapports
+          path: sonar-report/
+          retention-days: 14
+          if-no-files-found: warn
+      # -----------------------------------------------------------------------------
